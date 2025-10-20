@@ -1,0 +1,14 @@
+/* style.css */
+body {
+  scroll-behavior: smooth;
+}
+
+pre {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+}
+
+section h2::before {
+  content: "◆ ";
+  color: #2563eb;
+}

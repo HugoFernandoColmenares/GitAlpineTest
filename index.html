@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instalación de Git en Alpine Linux (Docker)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800 leading-relaxed">
+    <header class="bg-blue-600 text-white py-6 shadow-lg">
+        <div class="container mx-auto text-center">
+            <h1 class="text-3xl font-bold">Instalación de Git en Alpine Linux (Docker)</h1>
+            <p class="mt-2 text-sm">Evidencia GA7-220501096-AA1-EV04 - Herramienta de versionamiento</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-10">
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">1️⃣ Introducción</h2>
+            <p>
+                En esta guía aprenderás a instalar y configurar la herramienta de control de versiones
+                <strong>Git</strong> dentro de una distribución <strong>Alpine Linux</strong> ejecutándose en un
+                contenedor <strong>Docker</strong>.
+                Este proceso hace parte del componente formativo <em>Integración continua</em>.
+            </p>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">2️⃣ Requisitos previos</h2>
+            <ul class="list-disc ml-6">
+                <li>Tener instalado Docker en tu sistema.</li>
+                <li>Conexión a internet para descargar las imágenes.</li>
+                <li>Acceso a un terminal o consola de comandos.</li>
+            </ul>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">3️⃣ Creación del contenedor Alpine</h2>
+            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto">
+docker run -it --name alpine-git alpine:latest sh
+        </pre>
+            <p>Con este comando se crea y se inicia un contenedor interactivo con Alpine Linux.</p>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">4️⃣ Instalación de Git</h2>
+            <p>
+                Dentro del contenedor, ejecuta el siguiente comando para instalar Git mediante el gestor de paquetes
+                <code>apk</code>:
+            </p>
+            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto">
+apk update
+apk add git
+        </pre>
+            <p>Con esto, Git se descargará e instalará correctamente en Alpine Linux.</p>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">5️⃣ Verificación de la instalación</h2>
+            <p>Para comprobar que Git está instalado, usa:</p>
+            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto">
+git --version
+        </pre>
+            <p>Deberías obtener una salida similar a:</p>
+            <pre class="bg-gray-800 text-white p-3 rounded-lg">
+git version 2.45.2
+        </pre>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">6️⃣ Configuración inicial de Git</h2>
+            <p>Configura tu nombre de usuario y correo globalmente:</p>
+            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto">
+git config --global user.name "hcolmenares"
+git config --global user.email "tu-correo@ejemplo.com"
+        </pre>
+            <p>Estos datos se usarán en tus confirmaciones (<em>commits</em>).</p>
+        </section>
+
+        <section>
+            <h2 class="text-2xl font-semibold mb-3 border-b pb-2">7️⃣ Conexión con GitHub</h2>
+            <p>Para conectar con un repositorio remoto en GitHub:</p>
+            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto">
+git init
+git remote add origin https://github.com/hcolmenares/git-installation-alpine.git
+git add .
+git commit -m "Instalación y configuración de Git en Alpine"
+git push -u origin main
+        </pre>
+        </section>
+    </main>
+
+    <footer class="bg-blue-600 text-white text-center py-4 mt-10">
+        <p>
+            Autor: <a href="https://github.com/hcolmenares" target="_blank"
+                class="underline hover:text-gray-200">hcolmenares</a>
+            | Proyecto educativo SENA - 2025
+        </p>
+    </footer>
+</body>
+
+</html>
